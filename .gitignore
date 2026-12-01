@@ -1,0 +1,22 @@
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+secrets/
+
+# Database backups
+*.dump
+*.bak
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
