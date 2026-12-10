@@ -1,63 +1,50 @@
+# NovaShop — Database Design
 
-# Database Design
-
-## Entity Relationship Diagram
-
-The following diagram represents the planned relational
-database structure for NovaShop.
+## Current relational model
 
 ```mermaid
 erDiagram
     clientes ||--o{ pedidos : places
-    pedidos ||--|{ detalle_pedido : contains
+    pedidos ||--o{ detalle_pedido : contains
     productos ||--o{ detalle_pedido : includes
-
     clientes {
-        INT id PK
-        VARCHAR nombre
-        VARCHAR email
-        VARCHAR ciudad
+        int id PK
+        varchar nombre
+        varchar email UK
+        varchar ciudad
     }
-
     pedidos {
-        INT id PK
-        INT cliente_id FK
-        DATE fecha
-        VARCHAR estado
+        int id PK
+        int cliente_id FK
+        date fecha
+        varchar estado
     }
-
     productos {
-        INT id PK
-        VARCHAR nombre
-        VARCHAR categoria
-        DECIMAL precio
-        INT stock
+        int id PK
+        varchar nombre
+        varchar categoria
+        decimal precio
+        int stock
     }
-
     detalle_pedido {
-        INT id PK
-        INT pedido_id FK
-        INT producto_id FK
-        INT cantidad
-        DECIMAL precio_unitario
+        int id PK
+        int pedido_id FK
+        int producto_id FK
+        int cantidad
+        decimal precio_unitario
     }
 ```
 
-## Relationships
+## Design decisions
 
-- One customer can place multiple orders.
-- One order can contain multiple order details.
-- One product can appear in multiple order details.
-- The order details table connects orders and products.
+- A customer may place zero or many orders; each order references one customer.
+- Orders and products have a many-to-many relationship through order details.
+- Each detail references one order and one product.
+- Historical unit prices are stored separately from current catalog prices.
+- Customer emails are unique. Foreign keys enforce referential integrity.
+- The current schema permits orders without details; enforcing business rules and positive quantities is future work.
+- Sample orders do not automatically update stock.
 
-## Implementation Status
+## Sample data
 
-| Entity | Status |
-|---|---|
-| productos | Implemented |
-| clientes | Planned |
-| pedidos | Planned |
-| detalle_pedido | Planned |
-
-The remaining entities will be implemented in future
-development stages.
+8 products, 5 customers, 6 orders and 10 order details (29 rows).
