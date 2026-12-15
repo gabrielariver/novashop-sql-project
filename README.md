@@ -111,9 +111,9 @@ FROM productos;
 ## Development Roadmap
 
 - [x] Database fundamentals and basic queries
-- [ ] Filtering, sorting, and pagination
-- [ ] Aggregation functions and business reports
-- [ ] Table relationships and JOIN operations
+- [x] Filtering, sorting, and pagination
+- [x] Aggregation functions and business reports
+- [x] Table relationships and JOIN operations
 - [ ] CRUD operations and database constraints
 - [ ] Subqueries, CTEs, and transactions
 - [ ] Window functions and advanced reporting
