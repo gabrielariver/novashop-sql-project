@@ -114,8 +114,8 @@ FROM productos;
 - [x] Filtering, sorting, and pagination
 - [x] Aggregation functions and business reports
 - [x] Table relationships and JOIN operations
-- [ ] CRUD operations and database constraints
-- [ ] Subqueries, CTEs, and transactions
+- [X] CRUD operations and database constraints
+- [X] Subqueries, CTEs, and transactions
 - [ ] Window functions and advanced reporting
 
 ## Project Status
