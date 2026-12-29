@@ -3,7 +3,7 @@
 
 ## Day 01 — SQL Fundamentals
 
-**Date:** November 30, 2026
+**Date:** December 28, 2026
 
 ### Topics Covered
 
